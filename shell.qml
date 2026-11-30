@@ -27,6 +27,7 @@ import qs.Modules.Notification
 import qs.Modules.OSD
 
 import qs.Modules.Panels.Launcher
+import qs.Modules.Panels.Leader
 import qs.Modules.Panels.Settings
 import qs.Modules.Toast
 import qs.Services.Control
@@ -157,6 +158,16 @@ ShellRoot {
         sourceComponent: Component {
           LauncherOverlayWindow {}
         }
+      }
+
+      // The leader key (waku's LeaderKey, leader.json in this folder). alt+k for now; it becomes
+      // "!win+space" once the hook build is installed (that takes win+space from Windows).
+      LeaderOverlay {}
+      GlobalShortcut {
+        name: "leader"
+        description: "Toggle the leader key"
+        keys: "alt+k"
+        onPressed: S.LeaderKey.toggle()
       }
 
       FadeOverlay {}
