@@ -160,13 +160,15 @@ ShellRoot {
         }
       }
 
-      // The leader key (waku's LeaderKey, leader.json in this folder). alt+k for now; it becomes
-      // "!win+space" once the hook build is installed (that takes win+space from Windows).
+      // The leader key (waku's LeaderKey, leader.json in this folder). "!win+space" takes win+space
+      // from Windows with waku's keyboard hook: it no longer switches the input language while waku
+      // runs. Needs a waku with the hook (main, 459069f or later); use "alt+k" to leave Windows'
+      // keys alone.
       LeaderOverlay {}
       GlobalShortcut {
         name: "leader"
         description: "Toggle the leader key"
-        keys: "alt+k"
+        keys: "!win+space"
         onPressed: S.LeaderKey.toggle()
       }
 
