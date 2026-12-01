@@ -168,7 +168,7 @@ ShellRoot {
       GlobalShortcut {
         name: "leader"
         description: "Toggle the leader key"
-        keys: "!win+space"
+        keys: "alt+k"
         onPressed: S.LeaderKey.toggle()
       }
 
