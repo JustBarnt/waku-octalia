@@ -64,7 +64,7 @@ ShellRoot {
       { process: "Playrooms.exe", action: "tile" },
       { process: "MoonSweepers.exe", action: "tile" },
       { process: "devenv.exe", action: "tile" },
-      { process: "TortoiseProc.exe", title: "Checkout|URL|Log Messages|TortoiseSVN|Revision Graph", action: "float" },
+      { process: "TortoiseProc.exe", title: "Checkout|URL|Log Messages|TortoiseSVN|Revision Graph|Commit", action: "float" },
       // Zen puts back the size it saved when it last closed, after it opens: place it again once
       // it is done (needs waku with the settle rule action).
       { process: "zen.exe", action: "settle" },
