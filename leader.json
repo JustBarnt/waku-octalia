@@ -4,6 +4,21 @@
     { "key": "t", "type": "application", "value": "wezterm-gui", "label": "Terminal" },
     { "key": "b", "type": "application", "value": "msedge", "label": "Browser" },
     {
+      "key": "g",
+      "type": "group",
+      "label": "games",
+      "actions": [
+        { 
+          "key": "s",
+          "type": "group",
+          "label": "steam",
+          "actions": [
+            { "key": "f", "type": "url", "value": "steam://open/friends", "label": "Steam Friends" }
+          ]
+        }
+      ]
+    },
+    {
       "key": "o",
       "type": "group",
       "label": "Open",

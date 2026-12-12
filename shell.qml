@@ -62,6 +62,7 @@ ShellRoot {
     S.Tiling.rules = [ 
       { process: "OUTLOOK.EXE", title: " - (Message|Meeting|Appointment|Contact|Task)( \\(|$)", action: "float" },
       { process: "OUTLOOK.EXE", title: "Send\/Receive", action: "float" },
+      { process: "Obsidian.exe", title: "Settings -", action: "float"},
       { process: "Playrooms.exe", action: "tile" },
       { process: "MoonSweepers.exe", action: "tile" },
       { process: "devenv.exe", action: "tile" },
