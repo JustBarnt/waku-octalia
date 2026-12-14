@@ -1,8 +1,8 @@
 {
   "type": "group",
   "actions": [
-    { "key": "t", "type": "application", "value": "wezterm-gui", "label": "Terminal" },
-    { "key": "b", "type": "application", "value": "msedge", "label": "Browser" },
+    { "key": "t", "type": "application", "value": "rexapp", "label": "Rex (Terminal)" },
+    { "key": "b", "type": "application", "value": "zen", "label": "Browser" },
     {
       "key": "g",
       "type": "group",
@@ -26,18 +26,8 @@
         { "key": "c", "type": "application", "value": "Visual Studio Code" },
         { "key": "v", "type": "application", "value": "devenv", "label": "Visual Studio" },
         { "key": "m", "type": "application", "value": "OUTLOOK", "label": "Outlook" },
-        { "key": "e", "type": "application", "value": "explorer", "label": "File Explorer" }
-      ]
-    },
-    {
-      "key": "f",
-      "type": "group",
-      "label": "Folders",
-      "actions": [
-        { "key": "h", "type": "folder", "value": "~", "label": "Home" },
-        { "key": "d", "type": "folder", "value": "~\\Downloads", "label": "Downloads" },
-        { "key": "D", "type": "folder", "value": "~\\Documents", "label": "Documents" },
-        { "key": "a", "type": "folder", "value": "%APPDATA%", "label": "AppData" }
+        { "key": "e", "type": "application", "value": "explorer", "label": "File Explorer" },
+        { "key": "o", "type": "application", "value": "obsidian", "label": "Obsidian" }
       ]
     }
   ]
