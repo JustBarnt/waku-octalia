@@ -105,7 +105,21 @@ Item {
                     root.pendingCallback = callback;
                     root.pendingSkipBarCheck = !!skipBarCheck;
                     screenDetectorLoader.active = true;
+                    screenDetectorTimeout.restart();
                   }
+
+                    // A compositor that never reports the dummy window's screen would leave the
+                    // detection pending, and every later call ignored, for good.
+                    Timer {
+                      id: screenDetectorTimeout
+                      interval: 500
+                      onTriggered: {
+                        if (!root.pendingCallback)
+                          return;
+                        Logger.w("CurrentScreenDetector", "No screen reported, using the screen with a bar");
+                        root.screenDetected(root.findScreenWithBar());
+                      }
+                    }
 
                     Timer {
                       id: screenDetectorDebounce
@@ -140,6 +154,7 @@ Item {
                         }
 
                         // Clean up
+                        screenDetectorTimeout.stop();
                         screenDetectorLoader.active = false;
                       }
                     }
