@@ -389,32 +389,18 @@ Item {
   }
 
   function getExecutableName(app) {
-    if (!app)
+    // `command` is a list, but not always a JavaScript Array: test its length only.
+    if (!app || !app.command || app.command.length === 0)
       return "";
 
-    // Try to get executable name from command array
-    if (app.command && Array.isArray(app.command) && app.command.length > 0) {
-      const cmd = app.command[0];
-      // Extract just the executable name from the full path
-      const parts = cmd.split('/');
-      const executable = parts[parts.length - 1];
-      // Remove any arguments or parameters
-      return executable.split(' ')[0];
-    }
-
-    // Try to get from exec property if available
-    if (app.exec) {
-      const parts = app.exec.split('/');
-      const executable = parts[parts.length - 1];
-      return executable.split(' ')[0];
-    }
-
-    // Fallback to app id (desktop file name without .desktop)
-    if (app.id) {
-      return app.id.replace('.desktop', '');
-    }
-
-    return "";
+    // The file name alone: a folder in the path ("Steam", "Program Files") names no program. The id
+    // is no fallback for the same reason (a Steam game's is "steam/<number>").
+    const parts = String(app.command[0]).split(/[\\/]/);
+    const executable = parts[parts.length - 1];
+    // explorer.exe with an argument hands a Store app or a Steam game to the shell: it names neither.
+    if (executable.toLowerCase() === "explorer.exe" && app.command.length > 1)
+      return "";
+    return executable;
   }
 
   function getResults(query) {
@@ -593,12 +579,14 @@ Item {
                            const command = terminal.concat(app.command);
                            Logger.d("ApplicationsProvider", "Executing command (manual terminal): " + command.join(" "));
                            CompositorService.spawn(command);
+                         } else if (app.execute) {
+                           // Opens the shortcut itself. Its target alone does not work for every program, such as the
+                           // advertised shortcuts of an MSI install (Office).
+                           Logger.d("ApplicationsProvider", "Calling app.execute() for: " + app.name);
+                           app.execute();
                          } else if (app.command && app.command.length > 0) {
                            Logger.d("ApplicationsProvider", "Executing command: " + app.command.join(" "));
                            CompositorService.spawn(app.command);
-                         } else if (app.execute) {
-                           Logger.d("ApplicationsProvider", "Calling app.execute() for: " + app.name);
-                           app.execute();
                          } else {
                            Logger.w("ApplicationsProvider", `Could not launch: ${app.name}. No valid launch method.`);
                          }

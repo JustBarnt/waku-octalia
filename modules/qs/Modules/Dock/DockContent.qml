@@ -162,10 +162,12 @@ Item {
             const terminal = Settings.data.appLauncher.terminalCommand.trim().split(" ");
             const command = terminal.concat(app.command);
             CompositorService.spawn(command);
+          } else if (app.execute) {
+            // Opens the shortcut itself. Its target alone does not work for every program, such as the
+            // advertised shortcuts of an MSI install (Office).
+            app.execute();
           } else if (app.command && app.command.length > 0) {
             CompositorService.spawn(app.command);
-          } else if (app.execute) {
-            app.execute();
           } else {
             Logger.w("Dock", `Could not launch: ${app.name}. No valid launch method.`);
           }

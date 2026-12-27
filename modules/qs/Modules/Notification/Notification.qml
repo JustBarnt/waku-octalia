@@ -532,8 +532,8 @@ Variants {
                                 card.animateOut();
                               } else {
                                 // Without a default action, or if invoking it fails,
-                                // the best fallback is focusing the sender window by app identity.
-                                NotificationService.focusSenderWindow(model.appName);
+                                // open the notification itself.
+                                NotificationService.openNotification(notificationId);
                                 card.animateOut();
                               }
                             }

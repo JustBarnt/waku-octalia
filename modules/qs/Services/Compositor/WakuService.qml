@@ -1,6 +1,7 @@
 import QtQuick 6.10
 import Quickshell
 import Quickshell.Wayland
+import waku as W
 import waku.services as S
 import qs.Commons
 
@@ -167,7 +168,9 @@ Item {
   function queryDisplayScales() {
   }
 
+  // The screen under the pointer: where a panel opened by a hotkey goes. A waku without
+  // ScreenList.cursorScreen leaves CurrentScreenDetector to its own fallback.
   function getFocusedScreen() {
-    return null;
+    return typeof W.ScreenList.cursorScreen === "function" ? W.ScreenList.cursorScreen() : null;
   }
 }

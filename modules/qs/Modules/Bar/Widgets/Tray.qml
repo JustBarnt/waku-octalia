@@ -102,9 +102,8 @@ Item {
     return sig;
   }
   // Port: upstream watched each item's statusChanged here to re-filter passive items. waku's tray
-  // item has a constant status (Windows tray icons have no passive state; system_tray_item.h), so
-  // there is no such signal and the Connections only logged a warning per icon. The items list
-  // changing still re-filters (statusSignature above).
+  // item has no such signal. statusSignature above reads every item's status, so a change (a
+  // program hiding its icon) and a change of the list both re-filter.
 
   function _performFilteredItemsUpdate() {
     // Force a fresh read of settings to ensure we have the latest blacklist

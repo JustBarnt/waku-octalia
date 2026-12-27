@@ -32,7 +32,7 @@ ColumnLayout {
         ButtonGroup.group: sinks
         required property PwNode modelData
         text: modelData.description
-        checked: AudioService.sink?.id === modelData.id
+        checked: AudioService.sink === modelData
         onClicked: {
           AudioService.setAudioSink(modelData);
         }
@@ -61,7 +61,7 @@ ColumnLayout {
         ButtonGroup.group: sources
         required property PwNode modelData
         text: modelData.description
-        checked: AudioService.source?.id === modelData.id
+        checked: AudioService.source === modelData
         onClicked: AudioService.setAudioSource(modelData)
         Layout.fillWidth: true
       }
