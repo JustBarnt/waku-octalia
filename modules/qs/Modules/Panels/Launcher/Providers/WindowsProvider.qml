@@ -64,6 +64,10 @@ Item {
     // Collect all windows from CompositorService
     for (var i = 0; i < CompositorService.windows.count; i++) {
       var win = CompositorService.windows.get(i);
+      // Steam's windows belong to steamwebhelper. A regular search leaves them to the Steam app
+      // entry; ">win" still lists them.
+      if (!isCommandMode && String(win.appId).toLowerCase() === "steamwebhelper")
+        continue;
       items.push({
                    "id": win.id,
                    "title": win.title || "",

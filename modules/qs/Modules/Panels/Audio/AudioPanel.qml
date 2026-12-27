@@ -775,7 +775,7 @@ SmartPanel {
                     required property PwNode modelData
                     pointSize: Style.fontSizeS
                     text: modelData.description
-                    checked: AudioService.sink?.id === modelData.id
+                    checked: AudioService.sink === modelData
                     onClicked: {
                       AudioService.setAudioSink(modelData);
                       localOutputVolume = AudioService.volume;
@@ -818,7 +818,7 @@ SmartPanel {
                     required property PwNode modelData
                     pointSize: Style.fontSizeS
                     text: modelData.description
-                    checked: AudioService.source?.id === modelData.id
+                    checked: AudioService.source === modelData
                     onClicked: AudioService.setAudioSource(modelData)
                     Layout.fillWidth: true
                   }

@@ -1036,6 +1036,10 @@ Singleton {
       const segments = winAppId.split(".");
       const lastSegment = segments[segments.length - 1] || "";
 
+      // An empty string is inside every name: a window without an app id matches nothing.
+      if (lastSegment === "")
+        continue;
+
       if (winAppId === normalizedName || lastSegment === normalizedName || winAppId.includes(normalizedName) || normalizedName.includes(lastSegment)) {
         CompositorService.focusWindow(win);
         return true;
