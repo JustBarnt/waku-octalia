@@ -789,7 +789,7 @@ SmartPanel {
                                     }
 
                                     // Without a default action, or if invoking it fails,
-                                    // fall back to focusing the sender window by app identity.
+                                    // open the notification itself.
                                     var actions = notificationDelegate.actionsList;
                                     var hasDefault = actions.some(function (a) {
                                       return a.identifier === "default";
@@ -797,7 +797,7 @@ SmartPanel {
                                     if (hasDefault && NotificationService.invokeAction(notificationDelegate.notificationId, "default")) {
                                       root.close();
                                     } else {
-                                      NotificationService.focusSenderWindow(notificationDelegate.appName);
+                                      NotificationService.openNotification(notificationDelegate.notificationId);
                                       root.close();
                                     }
                                   }

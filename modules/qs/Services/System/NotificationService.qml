@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Notifications
 import Quickshell.Wayland
+import waku.services as S
 import "../../Helpers/sha256.js" as Checksum
 import qs.Commons
 import qs.Services.Compositor
@@ -1021,6 +1022,35 @@ Singleton {
     // notification object that is already gone cannot be invoked: report failure.
     Logger.w("NotificationService", "Cannot invoke action on an expired notification on Windows: " + actionId);
     return false;
+  }
+
+  // A click on a notification without a "default" action. Windows has no actions: the toast itself
+  // is activated, which opens what it is about (its link, or its app). Focusing a window by the
+  // app's name is what is left when the toast is gone from the Action Center.
+  function openNotification(id) {
+    const entry = findEntry(popupModel, id) || findEntry(historyModel, id);
+    if (!entry)
+      return;
+
+    // Windows reuses toast ids after a restart, so the title has to match too.
+    const toasts = S.NotificationFeed.notifications.values;
+    const toast = toasts.find(t => t.id === entry.originalId && processNotificationText(t.summary || "") === entry.summary);
+    if (toast)
+      toast.activate();
+    else
+      focusSenderWindow(entry.appName);
+
+    // It has been read: clear the popup and the history entry. Last, as `entry` goes with them.
+    dismissPopup(id);
+    removeFromHistory(id);
+  }
+
+  function findEntry(model, id) {
+    for (let i = 0; i < model.count; i++) {
+      if (model.get(i).id === id)
+        return model.get(i);
+    }
+    return null;
   }
 
   function focusSenderWindow(appName) {
